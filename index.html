@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continuous Probability Modeling</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌸 Continuous Probability Modeling 🌸</h1>
+    <p class="subtitle">Interactive Distribution Simulator & Data Analysis Tool</p>
+
+    <!-- ===================== C8: DISTRIBUTION SIMULATOR ===================== -->
+    <div class="card">
+        <h2>📈 Distribution Simulator (C8)</h2>
+
+        <label for="distribution">Distribution:</label>
+        <select id="distribution" onchange="updateLabels()">
+            <option value="uniform">Uniform Distribution</option>
+            <option value="normal">Normal Distribution</option>
+            <option value="triangular">Triangular Distribution</option>
+            <option value="linear">Linear (Increasing) Distribution</option>
+            <option value="piecewise">Piecewise Distribution</option>
+        </select>
+
+        <br><br>
+
+        <label id="label1">Parameter 1</label>
+        <input type="number" id="param1" value="0" step="0.1">
+
+        <br><br>
+
+        <label id="label2">Parameter 2</label>
+        <input type="number" id="param2" value="10" step="0.1">
+
+        <span id="param3Container">
+            <br><br>
+            <label id="label3">Parameter 3</label>
+            <input type="number" id="param3" value="4" step="0.1">
+        </span>
+
+        <br><br>
+        <button onclick="drawGraph()">Generate Graph</button>
+
+        <div id="graph"></div>
+    </div>
+
+    <!-- ===================== C8: PROBABILITY CALCULATOR ===================== -->
+    <div class="card">
+        <h2>📊 Probability Calculator (C8)</h2>
+
+        <label>Probability Type:</label>
+        <select id="probType" onchange="toggleBounds()">
+            <option value="below">P(X &lt; a) — Probability Below a Point</option>
+            <option value="above">P(X &gt; a) — Probability Above a Point</option>
+            <option value="between">P(a &lt; X &lt; b) — Probability Between Two Points</option>
+        </select>
+
+        <br><br>
+
+        <label id="lowerLabel">Point a</label>
+        <input type="number" id="lowerBound" value="2" step="0.1">
+
+        <span id="upperContainer">
+            <br><br>
+            <label>Upper Bound b</label>
+            <input type="number" id="upperBound" value="5" step="0.1">
+        </span>
+
+        <br><br>
+        <button onclick="calculateProbability()">Calculate Probability</button>
+
+        <p id="result">Probability: —</p>
+    </div>
+
+    <!-- ===================== C9: DATA MODELING ===================== -->
+    <div class="card">
+        <h2>📁 Data Modeling (C9)</h2>
+
+        <p>Upload a CSV file (one number per row) to estimate distribution parameters and compare the fitted PDF with your data histogram.</p>
+
+        <input type="file" id="csvFile" accept=".csv,.txt">
+        <button onclick="loadCSV()">Load Dataset</button>
+
+        <br><br>
+
+        <label>Fit Distribution:</label>
+        <select id="fitDist">
+            <option value="normal">Normal</option>
+            <option value="uniform">Uniform</option>
+            <option value="triangular">Triangular</option>
+            <option value="linear">Linear (Increasing)</option>
+            <option value="piecewise">Piecewise Uniform</option>
+        </select>
+
+        <br><br>
+        <button onclick="fitDistribution()">Fit & Overlay PDF</button>
+
+        <div id="datasetInfo"></div>
+        <div id="fitInfo"></div>
+        <div id="histogram"></div>
+        <div id="fitInterpretation"></div>
+    </div>
+
+    <!-- ===================== ABOUT ===================== -->
+    <div class="card">
+        <h2>📚 About This Project</h2>
+        <p>
+            This webpage was created to model continuous probability distributions,
+            visualize probability density functions (PDFs), and analyze statistical
+            data through interactive graphs.
+        </p>
+        <p>
+            Users can explore different distributions, modify parameters, calculate
+            exact probabilities under the curve, upload real datasets, fit models,
+            and compare fitted PDFs with empirical histograms.
+        </p>
+    </div>
+
+    <!-- ===================== AI DEVELOPMENT RECORD ===================== -->
+    <div class="card">
+        <h2>🤖 AI Development Record</h2>
+        <p>
+            This section documents the AI tools used during the development of this project.
+        </p>
+        <ul>
+            <li>
+                AI Conversation Link:
+                <a href="#" target="_blank">Add your Claude / ChatGPT conversation link here</a>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

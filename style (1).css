@@ -1,0 +1,213 @@
+/* =========================
+   IMPORTS
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe0f0 0%, #ffd6eb 40%, #fce4f5 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -80px;
+    right: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(255,182,220,0.45) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -100px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,153,204,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   TITLES
+========================= */
+
+h1 {
+    text-align: center;
+    color: #c2185b;
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 12px rgba(194,24,91,0.15);
+}
+
+.subtitle {
+    text-align: center;
+    color: #ad5c7e;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 36px;
+    opacity: 0.85;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255,182,215,0.55);
+    border-radius: 24px;
+    padding: 30px 32px;
+    margin-bottom: 28px;
+    box-shadow:
+        0 4px 24px rgba(214,51,132,0.08),
+        0 1px 4px rgba(214,51,132,0.06);
+    transition: box-shadow 0.25s;
+}
+
+.card:hover {
+    box-shadow:
+        0 8px 36px rgba(214,51,132,0.14),
+        0 2px 8px rgba(214,51,132,0.08);
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+h2 {
+    color: #c2185b;
+    font-size: 21px;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ffd6eb;
+}
+
+/* =========================
+   LABELS
+========================= */
+
+label {
+    font-weight: 700;
+    color: #7a3a5a;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* =========================
+   INPUTS & SELECTS
+========================= */
+
+input[type="number"],
+select {
+    padding: 10px 14px;
+    border: 2px solid #ffb3d4;
+    border-radius: 12px;
+    margin: 6px 0;
+    font-size: 15px;
+    font-family: 'Nunito', Arial, sans-serif;
+    font-weight: 600;
+    color: #444;
+    background: #fff8fc;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 200px;
+}
+
+input[type="number"]:focus,
+select:focus {
+    border-color: #ff66a3;
+    box-shadow: 0 0 0 3px rgba(255,102,163,0.18);
+    background: #fff;
+}
+
+select {
+    width: auto;
+    min-width: 220px;
+    cursor: pointer;
+}
+
+input[type="file"] {
+    padding: 10px 14px;
+    border: 2px dashed #ffb3d4;
+    border-radius: 12px;
+    font-family: 'Nunito', Arial, sans-serif;
+    font-size: 14px;
+    background: #fff8fc;
+    color: #7a3a5a;
+    cursor: pointer;
+    width: auto;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    background: linear-gradient(135deg, #ff66a3 0%, #e91e8c 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 26px;
+    font-size: 15px;
+    font-family: 'Nunito', Arial, sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+    box-shadow: 0 4px 14px rgba(233,30,140,0.28);
+    letter-spacing: 0.2px;
+    margin-top: 8px;
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 7px 20px rgba(233,30,140,0.36);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   GRAPH & HISTOGRAM
+========================= */
+
+#graph,
+#histogram {
+    margin-top: 28px;
+    border-radius: 16px;
+    overflow: hidden;
+}
